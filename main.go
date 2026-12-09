@@ -1,9 +1,21 @@
 package main
 
 import (
-	"fmt"
+	"time"
 )
 
 func main() {
-	fmt.Println("Hello World!")
+	// TODO: Read from terminal
+
+	game := buildGame()
+
+	printGameState(game, 0)
+
+	for loop := 0; ; loop++ {
+		time.Sleep(time.Second / 2)
+
+		game.Update()
+
+		printGameState(game, 0)
+	}
 }
