@@ -1,7 +1,7 @@
 default: run
 
-run:
-  CGO_ENABLED=0 go run .
+run *args:
+  CGO_ENABLED=0 go run . {{ args }}
 
 ci ci = "":
   #! /bin/sh

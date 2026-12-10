@@ -1,21 +1,20 @@
 package main
 
 import (
+	"sync"
 	"time"
 )
 
 func main() {
-	// TODO: Read from terminal
+	args := ParseArgs()
+	game := buildGame() // TODO: Read from terminal
 
-	game := buildGame()
-
-	printGameState(game, 0)
-
+	wg := sync.WaitGroup{}
 	for loop := 0; ; loop++ {
-		time.Sleep(time.Second / 2)
-
-		game.Update()
-
 		printGameState(game, 0)
+
+		wg.Go(func() { game.Update() })
+		wg.Go(func() { time.Sleep(args.Tick) })
+		wg.Wait()
 	}
 }
