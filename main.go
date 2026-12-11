@@ -1,20 +1,23 @@
 package main
 
 import (
-	"sync"
-	"time"
+	"errors"
+	"fmt"
+	"os"
 )
 
 func main() {
 	args := ParseArgs()
-	game := buildGame() // TODO: Read from terminal
 
-	wg := sync.WaitGroup{}
-	for loop := 0; ; loop++ {
-		printGameState(game, loop)
-
-		wg.Go(func() { game.Update() })
-		wg.Go(func() { time.Sleep(args.Tick) })
-		wg.Wait()
+	game, restoreFunc, err := StartTUI()
+	if errors.Is(err, ErrQuit) {
+		restoreFunc()
+		return
+	} else if err != nil {
+		fmt.Printf("Error: %v\n", err)
+		os.Exit(1)
 	}
+	defer restoreFunc()
+
+	RunGameLoop(game, args)
 }
