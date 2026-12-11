@@ -11,7 +11,7 @@ func main() {
 
 	wg := sync.WaitGroup{}
 	for loop := 0; ; loop++ {
-		printGameState(game, 0)
+		printGameState(game, loop)
 
 		wg.Go(func() { game.Update() })
 		wg.Go(func() { time.Sleep(args.Tick) })
