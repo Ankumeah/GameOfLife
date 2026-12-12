@@ -34,5 +34,5 @@ func PrintControls() {
 	fmt.Print("Left mouse - Toggle box\n\r")
 	fmt.Print("s - Start / Stop  | n - Step one loop\n\r")
 	fmt.Print("n - Step one loop | c - Clear screen\n\r")
-	fmt.Print("q - Quit\n\r")
+	fmt.Print("p - Switch preset | q - Quit\n\r")
 }
