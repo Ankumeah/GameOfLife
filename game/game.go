@@ -29,6 +29,8 @@ func (g *Game) Update() {
 	g.CalcShares(oldState)
 }
 
+// WARNING
+// This func is AI generated
 func (g *Game) Copy() *Game {
 	if g == nil {
 		return nil
