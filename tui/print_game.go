@@ -1,11 +1,13 @@
-package main
+package tui
 
 import (
 	"fmt"
 	"strings"
+
+	"github.com/Ankumeah/GameOfLife/game"
 )
 
-func PrintGame(game *Game) {
+func PrintGame(game *game.Game) {
 	out := strings.Builder{}
 
 	for _, row := range game.Map {
@@ -30,7 +32,7 @@ func PrintGame(game *Game) {
 
 func PrintControls() {
 	fmt.Print("Left mouse - Toggle box\n\r")
-	fmt.Print("s          - Start / Stop\n\r")
-	fmt.Print("n          - Step one loop\n\r")
-	fmt.Print("q          - Quit\n\r")
+	fmt.Print("s - Start / Stop  | n - Step one loop\n\r")
+	fmt.Print("n - Step one loop | c - Clear screen\n\r")
+	fmt.Print("q - Quit\n\r")
 }

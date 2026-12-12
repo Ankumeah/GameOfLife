@@ -1,12 +1,15 @@
-package main
+package tui
 
 import (
 	"os"
 	"sync"
 	"time"
+
+	"github.com/Ankumeah/GameOfLife/cli"
+	"github.com/Ankumeah/GameOfLife/game"
 )
 
-func RunGameLoop(game *Game, args Args) {
+func RunGameLoop(game *game.Game, args cli.Args) {
 	wg := sync.WaitGroup{}
 
 	keys := CheckKeypress()

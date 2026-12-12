@@ -4,13 +4,16 @@ import (
 	"errors"
 	"fmt"
 	"os"
+
+	"github.com/Ankumeah/GameOfLife/cli"
+	"github.com/Ankumeah/GameOfLife/tui"
 )
 
 func main() {
-	args := ParseArgs()
+	args := cli.ParseArgs()
 
-	game, restoreFunc, err := StartTUI()
-	if errors.Is(err, ErrQuit) {
+	game, restoreFunc, err := tui.StartTUI()
+	if errors.Is(err, tui.ErrQuit) {
 		restoreFunc()
 		return
 	} else if err != nil {
@@ -19,5 +22,5 @@ func main() {
 	}
 	defer restoreFunc()
 
-	RunGameLoop(game, args)
+	tui.RunGameLoop(game, args)
 }
