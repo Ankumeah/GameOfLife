@@ -9,7 +9,7 @@ import (
 	"github.com/Ankumeah/GameOfLife/game"
 )
 
-func RunGameLoop(game *game.Game, args cli.Args) {
+func RunGameLoop(game *game.Game) {
 	wg := sync.WaitGroup{}
 
 	keys := CheckKeypress()
@@ -38,7 +38,7 @@ func RunGameLoop(game *game.Game, args cli.Args) {
 			PrintGame(game)
 
 			wg.Go(func() { game.Update() })
-			wg.Go(func() { time.Sleep(args.Tick) })
+			wg.Go(func() { time.Sleep(cli.Args.Tick) })
 			wg.Wait()
 			i++
 		}

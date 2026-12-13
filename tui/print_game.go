@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/Ankumeah/GameOfLife/cli"
 	"github.com/Ankumeah/GameOfLife/game"
 )
 
@@ -14,12 +15,12 @@ func PrintGame(game *game.Game) {
 		line := strings.Builder{}
 
 		for _, col := range row {
-			char := '.'
+			char := cli.Args.Dead
 			if col.Alive == 1 {
-				char = '*'
+				char = cli.Args.Alive
 			}
 
-			line.WriteRune(char)
+			line.WriteByte(char)
 		}
 
 		out.WriteString(line.String() + "\n\r")

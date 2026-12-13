@@ -10,7 +10,7 @@ import (
 )
 
 func main() {
-	args := cli.ParseArgs()
+	cli.ParseArgs()
 
 	game, restoreFunc, err := tui.StartTUI()
 	if errors.Is(err, tui.ErrQuit) {
@@ -22,5 +22,5 @@ func main() {
 	}
 	defer restoreFunc()
 
-	tui.RunGameLoop(game, args)
+	tui.RunGameLoop(game)
 }
