@@ -10,7 +10,7 @@ import (
 )
 
 const MinHeight = 14
-const MinWidth = 20
+const MinWidth = 37 // Needed to print controls
 
 var ErrQuit = fmt.Errorf("User quit")
 
