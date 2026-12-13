@@ -24,3 +24,17 @@ the people reviweing my work are not well versed with the terminal which is fine
 ```sh
 ./gol
 ```
+
+## CLI options
+> [!NOTE]
+> You can also just do `./gol -h` or `./gol --help` to see this
+
+```
+Usage of ./gol:
+  -a string
+    	Char to use to represent an alive box. Must be of len 1 (default "*")
+  -d string
+    	Char to use to represent a dead box. Must be of len 1 (default ".")
+  -t string
+    	Amount of time before next tick. Use go's time.ParseDuartion format (default "0.5s")
+```
