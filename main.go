@@ -1,5 +1,13 @@
 package main
 
+// NOTE
+//
+// This project is really cool and I think
+// it turned out pretty well, def a nice refresh after
+// whatever else I was making.
+// Not much else to say, I just kinda felt like leaving
+// this note here for some reason =]
+
 import (
 	"errors"
 	"fmt"
