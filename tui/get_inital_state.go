@@ -33,7 +33,7 @@ func GetInitalState(game *game.Game) error {
 		pending = append(pending, chunk[:n]...)
 
 		for len(pending) > 0 {
-			// Legacy mouse report: ESC [ M button column row
+			// legacy mouse report format: ESC [ M button column row
 			if pending[0] == 0x1b {
 				if len(pending) < 3 {
 					break // wait for more bytes
@@ -48,7 +48,7 @@ func GetInitalState(game *game.Game) error {
 					column := int(pending[4]) - 32
 					row := int(pending[5]) - 32
 
-					if button == 0 {
+					if button == 0 && row <= len(game.Map) { // click can happen at control area so check before we crash
 						game.Map[row-1][column-1].Alive *= -1
 
 						PrintGame(game)
@@ -58,7 +58,7 @@ func GetInitalState(game *game.Game) error {
 					continue
 				}
 
-				// Ignore an escape sequence we don't handle.
+				// ignore an escape sequence we dont handle
 				pending = pending[1:]
 				continue
 			}

@@ -18,7 +18,7 @@ func (c *Cell) Update() {
 }
 
 func (g *Game) Update() {
-	oldState := deepCopyMap(g.Map)
+	oldGame := g.Copy()
 
 	for _, row := range g.Map {
 		for _, col := range row {
@@ -26,7 +26,7 @@ func (g *Game) Update() {
 		}
 	}
 
-	g.CalcShares(oldState)
+	g.CalcShares(oldGame.Map)
 }
 
 // WARNING
@@ -54,16 +54,6 @@ func (g *Game) Copy() *Game {
 				dst.Map[i][j] = &cellCopy
 			}
 		}
-	}
-
-	return dst
-}
-
-func deepCopyMap(src [][]*Cell) [][]*Cell {
-	dst := make([][]*Cell, len(src))
-
-	for i, srcRow := range src {
-		dst[i] = append([]*Cell(nil), srcRow...)
 	}
 
 	return dst
