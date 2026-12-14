@@ -9,24 +9,14 @@ import (
 
 func ParseArgs() {
 	tickStr := flag.String("t", "0.5s", "Amount of time before next tick. Use go's time.ParseDuartion format")
-	deadBox := flag.String("d", ".", "Char to use to represent a dead box. Must be of len 1")
-	aliveBox := flag.String("a", "*", "Char to use to represent an alive box. Must be of len 1")
+	deadBox := flag.String("d", ".", "Char to use to represent a dead box")
+	aliveBox := flag.String("a", "*", "Char to use to represent an alive box")
 
 	flag.Parse()
 
 	tick, err := time.ParseDuration(*tickStr)
 	if err != nil {
 		fmt.Printf("Error parsing tick: %v\n", err)
-		os.Exit(1)
-	}
-
-	if len(*deadBox) != 1 {
-		fmt.Println("Dead box must be of len 1")
-		os.Exit(1)
-	}
-
-	if len(*aliveBox) != 1 {
-		fmt.Println("Alive box must be of len 1")
 		os.Exit(1)
 	}
 
